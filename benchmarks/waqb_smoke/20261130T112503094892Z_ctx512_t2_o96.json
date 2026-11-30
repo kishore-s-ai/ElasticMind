@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "run_id": "em_20261130T112503093890Z_ctx512_t2_o96",
+  "created_at_utc": "2026-11-30T11:25:03.093890+00:00",
+  "status": "COMPLETED",
+  "success": true,
+  "provenance": {
+    "schema_version": "1.0",
+    "experiment_id": "exp_af8b63a44ee04f1e9ce5a8310d4553b5",
+    "created_at_utc": "2026-11-30T11:25:03.093890+00:00",
+    "execution_class": "MOCK_TEST",
+    "execution_label": "MOCK_TEST",
+    "measurement_status": "MOCKED",
+    "result_provenance": {
+      "source": "benchmark_runner_injected_engine",
+      "claim_label": "MOCK_TEST_RESULT",
+      "is_measured": false,
+      "is_mock_or_estimated": true,
+      "is_prepared_only": false
+    },
+    "model": {
+      "name": "mock_model.gguf",
+      "format": ".GGUF",
+      "path": "C:\\Users\\ELCOT\\Documents\\ElasticMind\\models\\mock_model.gguf",
+      "hash": null,
+      "hash_status": "unavailable"
+    },
+    "configuration": {
+      "name": "ctx512_t2_o96",
+      "candidate_id": null,
+      "generation_settings": {
+        "temperature": 0.0,
+        "seed": 42,
+        "context_size": 512,
+        "max_tokens": 96
+      },
+      "runtime_settings": {
+        "threads": 8,
+        "n_gpu_layers": 0
+      },
+      "execution_plan": {
+        "success": true,
+        "backend": "CPU",
+        "cpu_threads": 8,
+        "gpu_offload": false,
+        "estimated_required_memory_gb": 0.5,
+        "usable_memory_gb": 7.5,
+        "batch_size": 1,
+        "status": "CPU EXECUTION PLAN CREATED",
+        "estimate_only": true
+      }
+    },
+    "configuration_hash": "e509c2c27461fe6e854bcd9eb009c75ee25592412b2743723e343d58403f1372",
+    "environment": {
+      "backend": "CPU",
+      "runner": "local_benchmark_runner",
+      "evidence_label": "MOCK_TEST"
+    },
+    "hardware_metadata": {
+      "operating_system": "Windows",
+      "os_version": "10.0.26200",
+      "architecture": "AMD64",
+      "processor": "AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD",
+      "physical_cores": 4,
+      "logical_cores": 8
+    },
+    "runtime_metadata": {
+      "python_version": "3.11.8",
+      "psutil_version": "7.2.2"
+    },
+    "dataset": {
+      "dataset_id": "waqb_evaluation_v1",
+      "dataset_version": "1.0"
+    },
+    "original_metadata": {
+      "run_id": "em_20261130T112503093890Z_ctx512_t2_o96",
+      "config_name": "ctx512_t2_o96",
+      "prompt": "Which planet is known as the Red Planet?",
+      "evidence_label": "MOCK_TEST",
+      "model_path": "C:\\Users\\ELCOT\\Documents\\ElasticMind\\models\\mock_model.gguf",
+      "measurement_status": "MOCKED",
+      "claim_label": "MOCK_TEST_RESULT",
+      "execution_class": "MOCK_TEST",
+      "result_source": "benchmark_runner_injected_engine",
+      "model_name": "mock_model.gguf",
+      "dataset_id": "waqb_evaluation_v1",
+      "dataset_version": "1.0"
+    }
+  },
+  "configuration": {
+    "name": "ctx512_t2_o96",
+    "candidate_id": null,
+    "backend": "CPU",
+    "context_size": 512,
+    "max_tokens": 96,
+    "threads": 8,
+    "generation_settings": {
+      "temperature": 0.0,
+      "seed": 42,
+      "context_size": 512,
+      "max_tokens": 96
+    },
+    "runtime_settings": {
+      "threads": 8,
+      "n_gpu_layers": 0
+    },
+    "execution_plan": {
+      "success": true,
+      "backend": "CPU",
+      "cpu_threads": 8,
+      "gpu_offload": false,
+      "estimated_required_memory_gb": 0.5,
+      "usable_memory_gb": 7.5,
+      "batch_size": 1,
+      "status": "CPU EXECUTION PLAN CREATED",
+      "estimate_only": true
+    },
+    "evidence_label": "MOCK_TEST"
+  },
+  "execution_class": "MOCK_TEST",
+  "evidence_label": "MOCK_TEST",
+  "measurement_status": "MOCKED",
+  "claim_label": "MOCK_TEST_RESULT",
+  "measurement_labels": [
+    "MOCK_TEST_RESULT",
+    "NOT_MEASURED"
+  ],
+  "model": {
+    "path": "C:\\Users\\ELCOT\\Documents\\ElasticMind\\models\\mock_model.gguf",
+    "file_size_bytes": null,
+    "file_size_gb": null
+  },
+  "prompt": "Which planet is known as the Red Planet?",
+  "preflight": {
+    "allowed": true,
+    "status": "MOCK_PREFLIGHT_NOT_SAFETY_BYPASS",
+    "action": "ALLOW_MOCK_TEST_ONLY",
+    "model_path": "C:\\Users\\ELCOT\\Documents\\ElasticMind\\models\\mock_model.gguf",
+    "expected_download_gb": 0.0,
+    "required_available_ram_gb": 0.0,
+    "available_ram_gb": 8.0,
+    "reasons": [
+      "Mock preflight is not a safety bypass and applies only to injected mock engines."
+    ]
+  },
+  "system_memory_before": {
+    "total_ram_gb": 8.0,
+    "available_ram_gb": 8.0,
+    "used_ram_gb": 0.0,
+    "available_ram_percent": 100.0
+  },
+  "system_memory_after": {
+    "total_ram_gb": 8.0,
+    "available_ram_gb": 8.0,
+    "used_ram_gb": 0.0,
+    "available_ram_percent": 100.0
+  },
+  "execution_plan": {
+    "success": true,
+    "backend": "CPU",
+    "cpu_threads": 8,
+    "gpu_offload": false,
+    "estimated_required_memory_gb": 0.5,
+    "usable_memory_gb": 7.5,
+    "batch_size": 1,
+    "status": "CPU EXECUTION PLAN CREATED",
+    "estimate_only": true
+  },
+  "runtime_settings": {
+    "threads": 8,
+    "n_gpu_layers": 0
+  },
+  "inference": {
+    "success": true,
+    "output": "MOCK_OUTPUT Which planet is known as the Red Planet?",
+    "elapsed_seconds": 0.0018,
+    "generated_tokens": 9,
+    "tokens_per_second": 5000.0,
+    "ttft_ms": 0.9,
+    "first_token_ms": 0.9,
+    "peak_sampled_process_ram_mb": 105.12,
+    "runtime": {
+      "cpu_usage_percent_average": 5.0,
+      "available_ram_gb_minimum": 7.5,
+      "used_ram_gb_maximum": 0.5,
+      "measurement_type": "MOCK_TEST"
+    },
+    "measurement_type": "MOCK_TEST"
+  },
+  "measurement_notes": [
+    "CPU-only run through llama.cpp CLI.",
+    "Sampled process RSS is not guaranteed to capture the absolute peak.",
+    "Model load time is recorded only if the runtime reports it.",
+    "This is not measured model execution."
+  ],
+  "saved_path": "C:\\Users\\ELCOT\\Documents\\ElasticMind\\benchmarks\\waqb_smoke\\20261130T112503094892Z_ctx512_t2_o96.json"
+}

@@ -1,0 +1,6 @@
+{"sample_id": "capital_france", "prompt": "What is the capital of France? Answer with one word.", "required_terms": [], "forbidden_terms": [], "expected_answer": "Paris"}
+{"sample_id": "number_four", "prompt": "Return the number 4 and nothing else.", "required_terms": [], "forbidden_terms": [], "expected_answer": "4"}
+{"sample_id": "memory_sentence", "prompt": "Write one short sentence that includes the word memory.", "required_terms": ["memory"], "forbidden_terms": [], "expected_answer": null}
+{"sample_id": "avoid_banana", "prompt": "Name one fruit that is not a banana. Do not mention the word banana.", "required_terms": ["apple"], "forbidden_terms": ["banana"], "expected_answer": null}
+{"sample_id": "summarize_inference", "prompt": "Summarize this sentence using the words memory and inference: ElasticMind manages memory and runs local inference.", "required_terms": ["memory", "inference"], "forbidden_terms": [], "expected_answer": null}
+{"sample_id": "cpu_only", "prompt": "Answer in one short sentence: which backend is used when GPU layers are set to zero?", "required_terms": ["CPU"], "forbidden_terms": [], "expected_answer": null}
