@@ -134,5 +134,64 @@ class TestBaselineInferenceEngine(unittest.TestCase):
         )
 
 
+    @patch("engine.inference.baseline_engine.subprocess.Popen")
+    def test_result_records_reproducibility_metadata(self, mock_popen):
+        engine = self.create_engine()
+        engine.model_filename = self.model_path.name
+        engine.model_size_bytes = 4096
+        engine.model_sha256 = "c" * 64
+        engine.llama_cpp_version = "llama.cpp test-version"
+
+        process = MagicMock()
+        process.pid = 1234
+        process.returncode = 0
+        process.communicate.return_value = (
+            "Test response",
+            "prompt eval time = 10 ms / 5 tokens (500 tokens/s)\n"
+            "eval time = 20 ms / 4 tokens (200 tokens/s)"
+        )
+        mock_popen.return_value = process
+
+        result = engine.run(
+            "Hello",
+            context_size=512,
+            max_tokens=4,
+            threads=2,
+            temperature=0.0,
+            seed=42,
+        )
+
+        self.assertEqual(result["measurement_status"], "MEASURED")
+        self.assertEqual(result["model_filename"], "test-model.gguf")
+        self.assertEqual(result["model_size_bytes"], 4096)
+        self.assertEqual(result["model_sha256"], "c" * 64)
+        self.assertEqual(result["llama_cpp_version"], "llama.cpp test-version")
+        self.assertEqual(
+            result["reproducibility"]["prompt"],
+            "Hello",
+        )
+        self.assertEqual(
+            result["reproducibility"]["generation_settings"],
+            {
+                "context_size": 512,
+                "max_tokens": 4,
+                "temperature": 0.0,
+                "seed": 42,
+            },
+        )
+        self.assertEqual(
+            result["prompt_tokens_per_second"],
+            500.0,
+        )
+        self.assertEqual(
+            result["generation_tokens_per_second"],
+            200.0,
+        )
+        self.assertEqual(
+            result["tokens_per_second_measurement"],
+            "REPORTED_BY_LLAMA_CPP",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
