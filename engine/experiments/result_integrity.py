@@ -2,6 +2,7 @@ from engine.evaluation.execution_labels import (
     BLOCKED,
     CLOUD_EXECUTION,
     ESTIMATED,
+    ESTIMATED_RESULT,
     FAILED,
     MEASURED,
     MEASUREMENT_STATUSES,

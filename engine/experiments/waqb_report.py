@@ -8,6 +8,7 @@ from pathlib import Path
 from engine.analysis.cohort import classify_cohort
 from engine.analysis.statistics import summarize_values
 from engine.evaluation.execution_labels import (
+    CLOUD_EXECUTION,
     LOCAL_CPU_EXECUTION,
     MEASURED
 )
@@ -488,13 +489,21 @@ class WaqbReportGenerator:
             if record.get("measurement_status") == MEASURED
             and record.get("execution_class") in (
                 LOCAL_CPU_EXECUTION,
-                "CLOUD_EXECUTION"
+                CLOUD_EXECUTION
             )
         ]
 
         frontier_records = []
-        if cohort_class in ("MEASURED_LOCAL", "MEASURED_CLOUD"):
-            frontier_records = pareto_frontier(measured_records)
+        if cohort_class == "MEASURED_CLOUD":
+            frontier_records = pareto_frontier(
+                measured_records,
+                allowed_execution_classes=(CLOUD_EXECUTION,)
+            )
+        elif cohort_class == "MEASURED_LOCAL":
+            frontier_records = pareto_frontier(
+                measured_records,
+                allowed_execution_classes=(LOCAL_CPU_EXECUTION,)
+            )
 
         report = {
             "schema_version": "1.0",

@@ -3,6 +3,7 @@ from copy import deepcopy
 
 from engine.evaluation.execution_labels import (
     CLOUD_EXECUTION,
+    ESTIMATED_RESULT,
     LOCAL_CPU_EXECUTION,
     MEASURED,
     PREPARED_NOT_EXECUTED,
@@ -337,6 +338,18 @@ class TestResultIntegrity(unittest.TestCase):
         self.assertFalse(
             cloud_conflict_report["checks"]["execution_classes_consistent"]
         )
+
+    def test_unlabelled_result_uses_estimated_result_without_name_error(self):
+        report = build_integrity_report(
+            manifest=None,
+            result={"output": "Hi"},
+            expected_execution_class=None,
+            provider=None,
+        )
+
+        self.assertEqual(report["claim_label"], ESTIMATED_RESULT)
+        self.assertEqual(report["label_validation_errors"], [])
+        self.assertEqual(report["status"], REPORT_STATUS_INCOMPLETE)
 
 
 if __name__ == "__main__":

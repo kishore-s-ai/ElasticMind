@@ -222,16 +222,26 @@ def dominates(metrics_a, metrics_b, objectives=None):
     return strictly_better
 
 
-def _measured_items(records):
-    accepted, _ = build_measured_dataset(records)
+def _measured_items(
+    records,
+    allowed_execution_classes=(LOCAL_CPU_EXECUTION,)
+):
+    accepted, _ = build_measured_dataset(
+        records,
+        allowed_execution_classes
+    )
     return [
         (record, extract_metrics(record))
         for record in accepted
     ]
 
 
-def pareto_frontier(records, objectives=None):
-    items = _measured_items(records)
+def pareto_frontier(
+    records,
+    objectives=None,
+    allowed_execution_classes=(LOCAL_CPU_EXECUTION,)
+):
+    items = _measured_items(records, allowed_execution_classes)
     frontier = []
 
     for index, (record, metrics) in enumerate(items):

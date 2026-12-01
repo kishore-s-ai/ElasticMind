@@ -57,6 +57,20 @@ class TestBaselineInferenceEngine(unittest.TestCase):
             self.create_engine().run("Hello", threads=0)
 
     @patch("engine.inference.baseline_engine.subprocess.Popen")
+    def test_monitor_start_failure_propagates_without_stopping(self, mock_popen):
+        monitor = MagicMock()
+        monitor.start.side_effect = RuntimeError("monitor failed to start")
+        engine = self.create_engine()
+        engine.runtime_monitor_factory = lambda: monitor
+
+        with self.assertRaises(RuntimeError):
+            engine.run("Hello", max_tokens=4)
+
+        monitor.start.assert_called_once_with()
+        monitor.stop.assert_not_called()
+        mock_popen.assert_not_called()
+
+    @patch("engine.inference.baseline_engine.subprocess.Popen")
     def test_cpu_inference_command(self, mock_popen):
         engine = self.create_engine()
 

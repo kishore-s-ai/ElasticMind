@@ -194,9 +194,12 @@ class BaselineInferenceEngine:
         runtime_summary = None
 
         start_time = time.perf_counter()
-        runtime_monitor.start()
+        monitor_started = False
 
         try:
+            runtime_monitor.start()
+            monitor_started = True
+
             process = subprocess.Popen(
                 command,
                 stdout=subprocess.PIPE,
@@ -228,7 +231,8 @@ class BaselineInferenceEngine:
             if monitor is not None:
                 monitor.join(timeout=2)
 
-            runtime_summary = runtime_monitor.stop()
+            if monitor_started:
+                runtime_summary = runtime_monitor.stop()
 
         elapsed = time.perf_counter() - start_time
         combined_output = f"{stdout or ''}\n{stderr or ''}"
